@@ -67,4 +67,4 @@ MST dihitung dengan W supaya jarak dan kepadatan lalu lintas sama-sama diperhitu
 
 Dijkstra dijalankan sekali dari tiap lokasi kunci untuk membentuk graph lengkap.
 
-**Hasil pada data ini.**
+## Hasil pada data ini
