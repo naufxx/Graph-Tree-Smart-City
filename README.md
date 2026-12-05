@@ -1,1 +1,47 @@
 # Graph-Tree-Smart-City
+Smart City Route Optimization (Kota Surakarta)
+
+Proyek kelompok Matematika Informatika: pemodelan jaringan jalan kawasan Banyuanyar sampai Pasar Gede, Surakarta, memakai Graph dan Tree dengan bahasa Java.
+
+Algoritma yang dipakai: Dijkstra (rute berbobot minimum) dan Minimum Spanning Tree (Kruskal dan Prim). Graph disimpan dengan adjacency list.
+
+Anggota kelompok
+| Nama | NIM | Bagian |
+| --- | --- | --- |
+| Fairuz Zharifah | 21116152610032 | Pengumpulan data dan pemodelan Graph |
+| Nuharridha Najwa Sabrina | 21116152610052 | Pengumpulan data dan pemodelan Graph |
+| Hafiz Naufal Pramudya Susanto | 21116152610035 | Dijkstra dan Main |
+| Muhammad Salman Al Farizqi | 21116152610046 | MST (Mst.java) dan integrasi |
+
+Struktur proyek
+| File | Isi |
+| --- | --- |
+| `Main.java` | Menu program. Semua fitur dijalankan lewat file ini. |
+| `GrafJalan.java` | Membaca CSV dan menyimpan graph (adjacency list). |
+| `Dijkstra.java` | Dijkstra dengan PriorityQueue, bobot jarak D atau biaya W. |
+| `Mst.java` | MST Kruskal (Union-Find) dan Prim pada graph lengkap lokasi kunci. |
+| `resources/vertex.csv` | Daftar 21 vertex (kode, nama, jenis, koordinat). |
+| `resources/edges.csv` | Daftar 33 edge (jarak D, kepadatan C, bobot W). |
+
+Data
+- 21 vertex: 1 rumah (V01), 10 lokasi tujuan, 10 persimpangan.
+- 33 edge tidak berarah dengan bobot simetris.
+- Bobot biaya perjalanan: W = D x (1 + 2 x C).
+- D jarak ruas jalan (km), C kepadatan lalu lintas (0 sampai 1).
+- W adalah indeks biaya gabungan, bukan jarak aktual dan bukan estimasi waktu tempuh.
+- Sumber data: Google Maps, diakses 30 November dan 1 Desember 2026.
+
+Cara menjalankan
+javac *.java
+java Main            # menu interaktif
+java Main --semua    # cetak semua hasil tanpa menu
+
+Menu program:
+Tabel vertex
+Tabel edge (D, C, W)
+Dijkstra antar dua vertex (bobot D dan W)
+Dijkstra rumah ke tujuan terjauh (bandingkan D dan W)
+Matriks biaya minimum W (rumah + 10 tujuan)
+MST Kruskal (rumah + 10 tujuan)
+Jalankan semua
+Keluar
