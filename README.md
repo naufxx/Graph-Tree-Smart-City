@@ -38,7 +38,7 @@ java Main            # menu interaktif
 java Main --semua    # cetak semua hasil tanpa menu
 ```
 
-Menu program:
+## Menu program:
 1. Tabel vertex
 2. Tabel edge (D, C, W)
 3. Dijkstra antar dua vertex (bobot D dan W)
@@ -47,3 +47,24 @@ Menu program:
 6. MST Kruskal (rumah + 10 tujuan)
 7. Jalankan semua
 0. Keluar
+
+**Prim** (pembanding)
+Mulai dari rumah, lalu terus menambah sisi terkecil yang menghubungkan pohon dengan simpul di luar pohon, memakai PriorityQueue.
+
+**Kasus khusus** 
+Pasangan tanpa lintasan dilewati Kalau graph tidak terhubung, hasilnya berupa hutan, dan `terhubung = false` dengan jumlah komponennya.
+
+**Mengapa bobot W** 
+MST dihitung dengan W supaya jarak dan kepadatan lalu lintas sama-sama diperhitungkan, bukan hanya jarak.
+
+**Kompleksitas** 
+(V simpul, E sisi pada graph lengkap):
+| Algoritma | Waktu |
+| --- | --- |
+| Kruskal | O(E log E) |
+| Prim (PriorityQueue) | O(E log V) |
+| Dijkstra (PriorityQueue), sekali jalan | O((V + E) log V) |
+
+Dijkstra dijalankan sekali dari tiap lokasi kunci untuk membentuk graph lengkap.
+
+**Hasil pada data ini.**
