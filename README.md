@@ -1,11 +1,11 @@
 # Graph-Tree-Smart-City
-Smart City Route Optimization (Kota Surakarta)
+## Smart City Route Optimization (Kota Surakarta)
 
 Proyek kelompok Matematika Informatika: pemodelan jaringan jalan kawasan Banyuanyar sampai Pasar Gede, Surakarta, memakai Graph dan Tree dengan bahasa Java.
 
 Algoritma yang dipakai: Dijkstra (rute berbobot minimum) dan Minimum Spanning Tree (Kruskal dan Prim). Graph disimpan dengan adjacency list.
 
-Anggota kelompok
+## Anggota kelompok
 | Nama | NIM | Bagian |
 | --- | --- | --- |
 | Fairuz Zharifah | 21116152610032 | Pengumpulan data dan pemodelan Graph |
@@ -13,7 +13,7 @@ Anggota kelompok
 | Hafiz Naufal Pramudya Susanto | 21116152610035 | Dijkstra dan Main |
 | Muhammad Salman Al Farizqi | 21116152610046 | MST (Mst.java) dan integrasi |
 
-Struktur proyek
+## Struktur proyek
 | File | Isi |
 | --- | --- |
 | `Main.java` | Menu program. Semua fitur dijalankan lewat file ini. |
@@ -23,7 +23,7 @@ Struktur proyek
 | `resources/vertex.csv` | Daftar 21 vertex (kode, nama, jenis, koordinat). |
 | `resources/edges.csv` | Daftar 33 edge (jarak D, kepadatan C, bobot W). |
 
-Data
+## Data
 - 21 vertex: 1 rumah (V01), 10 lokasi tujuan, 10 persimpangan.
 - 33 edge tidak berarah dengan bobot simetris.
 - Bobot biaya perjalanan: W = D x (1 + 2 x C).
@@ -31,17 +31,19 @@ Data
 - W adalah indeks biaya gabungan, bukan jarak aktual dan bukan estimasi waktu tempuh.
 - Sumber data: Google Maps, diakses 30 November dan 1 Desember 2026.
 
-Cara menjalankan
+## Cara menjalankan
+```bash
 javac *.java
 java Main            # menu interaktif
 java Main --semua    # cetak semua hasil tanpa menu
+```
 
 Menu program:
-Tabel vertex
-Tabel edge (D, C, W)
-Dijkstra antar dua vertex (bobot D dan W)
-Dijkstra rumah ke tujuan terjauh (bandingkan D dan W)
-Matriks biaya minimum W (rumah + 10 tujuan)
-MST Kruskal (rumah + 10 tujuan)
-Jalankan semua
-Keluar
+1. Tabel vertex
+2. Tabel edge (D, C, W)
+3. Dijkstra antar dua vertex (bobot D dan W)
+4. Dijkstra rumah ke tujuan terjauh (bandingkan D dan W)
+5. Matriks biaya minimum W (rumah + 10 tujuan)
+6. MST Kruskal (rumah + 10 tujuan)
+7. Jalankan semua
+0. Keluar
