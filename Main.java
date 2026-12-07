@@ -46,6 +46,7 @@ public class Main {
             System.out.println("5. Matriks biaya minimum W (rumah + 10 tujuan)");
             System.out.println("6. MST Kruskal (rumah + 10 tujuan)");
             System.out.println("7. Jalankan semua");
+            System.out.println("8. Uji skenario MST");
             System.out.println("0. Keluar");
             String p = baca("Pilih menu: ");
             switch (p) {
@@ -56,6 +57,7 @@ public class Main {
                 case "5": matriksBiaya(); break;
                 case "6": mst(); break;
                 case "7": jalankanSemua(); break;
+                case "8": ujiMst(); break;
                 case "0": return;
                 default: System.out.println("Pilihan tidak valid.");
             }
@@ -159,7 +161,7 @@ public class Main {
 
     // ---------- Metric closure & MST ----------
 
-    static List<String> simpulMst() {
+       static List<String> simpulMst() {
         List<String> s = new ArrayList<>();
         s.add(g.kodeRumah());
         s.addAll(g.kodeTujuan());
@@ -189,10 +191,11 @@ public class Main {
         }
     }
 
-    static void mst() {
+        static void mst() {
         List<String> simpul = simpulMst();
         Map<String, Dijkstra.Hasil> sp = hitungSpW(simpul);
         Mst.Hasil h = Mst.kruskal(simpul, sp);
+        Mst.Hasil p = Mst.prim(simpul, sp);
 
         System.out.println("\n=== MST KRUSKAL (rumah + " + (simpul.size() - 1) + " tujuan, bobot W) ===");
         int no = 1;
@@ -206,13 +209,32 @@ public class Main {
         if (!h.terhubung) {
             System.out.println("Peringatan: graf tidak terhubung penuh, hasil berupa hutan (bukan satu pohon).");
         }
+
+        System.out.println("\n=== PERBANDINGAN KRUSKAL DAN PRIM ===");
+        System.out.printf("Kruskal : %d edge, total W = %.2f%n", h.sisi.size(), h.total);
+        System.out.printf("Prim    : %d edge, total W = %.2f%n", p.sisi.size(), p.total);
+        System.out.println("Total sama      : " + (Mst.totalSama(h, p) ? "ya" : "TIDAK"));
+        System.out.println("Himpunan edge   : " + (Mst.sisiSama(h, p) ? "sama" : "berbeda (mungkin akibat bobot kembar)"));
+        System.out.println("Bebas siklus    : " + (Mst.tanpaSiklus(simpul, h) && Mst.tanpaSiklus(simpul, p) ? "ya" : "TIDAK"));
+
+        Map<String, String> nama = new HashMap<>();
+        for (String s : simpul) nama.put(s, potong(g.getVertex(s).nama, 30));
+        System.out.println("\n=== VISUALISASI MST (akar: rumah) ===");
+        System.out.print(Mst.gambarPohon(h, simpul.get(0), nama));
     }
 
-    static void jalankanSemua() {
+    static void ujiMst() {
+        System.out.println("\n=== PENGUJIAN SKENARIO MST ===");
+        boolean ok = Mst.ujiSkenario();
+        System.out.println(ok ? "Semua skenario lulus." : "Ada skenario yang gagal.");
+    }
+
+        static void jalankanSemua() {
         tabelVertex();
         tabelEdge();
         rumahKeTerjauh();
         matriksBiaya();
         mst();
+        ujiMst();
     }
 }
