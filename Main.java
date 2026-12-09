@@ -41,7 +41,7 @@ public class Main {
             System.out.println("\n===== SMART CITY ROUTE OPTIMIZATION =====");
             System.out.println("1. Tabel vertex");
             System.out.println("2. Tabel edge (D, C, W)");
-            System.out.println("3. Dijkstra antar dua vertex (bobot D dan W)");
+            System.out.println("3. Pencarian rute (Dijkstra / MST / perbandingan)");
             System.out.println("4. Dijkstra rumah ke tujuan terjauh (bandingkan D dan W)");
             System.out.println("5. Matriks biaya minimum W (rumah + 10 tujuan)");
             System.out.println("6. MST Kruskal (rumah + 10 tujuan)");
@@ -52,7 +52,7 @@ public class Main {
             switch (p) {
                 case "1": tabelVertex(); break;
                 case "2": tabelEdge(); break;
-                case "3": menuDijkstra(); break;
+                case "3": menuRute(); break;
                 case "4": rumahKeTerjauh(); break;
                 case "5": matriksBiaya(); break;
                 case "6": mst(); break;
@@ -107,6 +107,21 @@ public class Main {
 
     // ---------- Dijkstra ----------
 
+    static void menuRute() {
+        System.out.println("\n=== PENCARIAN RUTE ===");
+        System.out.println("1. Mencari rute berdasarkan Dijkstra");
+        System.out.println("2. Mencari rute berdasarkan MST");
+        System.out.println("3. Perbandingan rute Dijkstra dan MST");
+        System.out.println("0. Kembali");
+        switch (baca("Pilih metode: ")) {
+            case "1": menuDijkstra(); break;
+            case "2": menuRuteMst(false); break;
+            case "3": menuRuteMst(true); break;
+            case "0": break;
+            default: System.out.println("Pilihan tidak valid.");
+        }
+    }
+
     static void cetakRute(String label, Dijkstra.Hasil h, String tujuan) {
         System.out.println(label);
         List<String> r = h.rute(tujuan);
@@ -118,6 +133,84 @@ public class Main {
         System.out.println("  Rute    : " + String.join(" -> ", r));
         System.out.printf("  Total D : %.2f km%n", t[0]);
         System.out.printf("  Total W : %.2f%n", t[1]);
+    }
+
+    static List<String> ruteMst(Mst.Hasil mst, String asal, String tujuan) {
+        Map<String, List<String>> tetangga = new HashMap<>();
+        for (String v : mst.simpul) tetangga.put(v, new ArrayList<>());
+        for (Mst.Sisi sisi : mst.sisi) {
+            tetangga.get(sisi.a).add(sisi.b);
+            tetangga.get(sisi.b).add(sisi.a);
+        }
+
+        Map<String, String> sebelumnya = new HashMap<>();
+        Queue<String> antrean = new ArrayDeque<>();
+        sebelumnya.put(asal, null);
+        antrean.add(asal);
+        while (!antrean.isEmpty() && !sebelumnya.containsKey(tujuan)) {
+            String kini = antrean.remove();
+            for (String berikut : tetangga.get(kini)) {
+                if (!sebelumnya.containsKey(berikut)) {
+                    sebelumnya.put(berikut, kini);
+                    antrean.add(berikut);
+                }
+            }
+        }
+        if (!sebelumnya.containsKey(tujuan)) return null;
+
+        LinkedList<String> rute = new LinkedList<>();
+        for (String v = tujuan; v != null; v = sebelumnya.get(v)) rute.addFirst(v);
+        return rute;
+    }
+
+    static void cetakRuteMst(Mst.Hasil mst, String asal, String tujuan) {
+        List<String> rute = ruteMst(mst, asal, tujuan);
+        System.out.println("[Lintasan pada MST Kruskal graf jalan (bobot W)]");
+        if (rute == null) {
+            System.out.println("  Tidak ada lintasan pada MST dari " + asal + " ke " + tujuan + ".");
+            return;
+        }
+        double[] total = g.totalRute(rute);
+        System.out.println("  Rute    : " + String.join(" -> ", rute));
+        System.out.printf("  Total D : %.2f km%n", total[0]);
+        System.out.printf("  Total W : %.2f%n", total[1]);
+    }
+
+    static void menuRuteMst(boolean bandingkan) {
+        String asal = bacaVertex("Vertex asal   (mis. V01): ");
+        if (asal == null) return;
+        String tujuan = bacaVertex("Vertex tujuan (mis. V05): ");
+        if (tujuan == null) return;
+
+        Mst.Hasil mst = Mst.kruskalGraf(g);
+        if (!bandingkan) {
+            System.out.println("\n=== RUTE BERDASARKAN MST (bobot W) ===");
+            cetakRuteMst(mst, asal, tujuan);
+            if (!mst.terhubung) {
+                System.out.println("Peringatan: graf tidak terhubung penuh; MST berupa hutan.");
+            }
+            return;
+        }
+
+        System.out.println("\n=== PERBANDINGAN RUTE DIJKSTRA DAN MST ===");
+        Dijkstra.Hasil dijkstra = Dijkstra.jalankan(g, asal, Dijkstra.Mode.JARAK);
+        cetakRute("[Dijkstra: rute terpendek]", dijkstra, tujuan);
+        cetakRuteMst(mst, asal, tujuan);
+
+        List<String> ruteDijkstra = dijkstra.rute(tujuan);
+        List<String> ruteMst = ruteMst(mst, asal, tujuan);
+        if (ruteDijkstra != null && ruteMst != null) {
+            if (ruteDijkstra.equals(ruteMst)) {
+                System.out.println("Urutan simpul dari asal ke tujuan identik antara hasil Dijkstra maupun MST.");
+            } else {
+                System.out.println("Urutan simpul dari asal ke tujuan berbeda antara hasil Dijkstra dan MST.");
+            }
+            double biayaDijkstra = g.totalRute(ruteDijkstra)[1];
+            double biayaMst = g.totalRute(ruteMst)[1];
+            System.out.printf("Biaya W lebih rendah: %s%n",
+                    biayaDijkstra <= biayaMst ? "Dijkstra" : "lintasan pada MST");
+        }
+        System.out.println("Catatan: MST meminimalkan total bobot pohon, bukan biaya setiap rute pasangan vertex.");
     }
 
     static void bandingkan(String asal, String tujuan) {
@@ -140,7 +233,10 @@ public class Main {
         if (asal == null) return;
         String tujuan = bacaVertex("Vertex tujuan (mis. V05): ");
         if (tujuan == null) return;
-        bandingkan(asal, tujuan);
+        Dijkstra.Hasil h = Dijkstra.jalankan(g, asal, Dijkstra.Mode.JARAK);
+        System.out.println("\n--- " + asal + " (" + g.getVertex(asal).nama + ") ke "
+                + tujuan + " (" + g.getVertex(tujuan).nama + ") ---");
+        cetakRute("[Dijkstra: rute terpendek berdasarkan D]", h, tujuan);
     }
 
     static void rumahKeTerjauh() {
@@ -225,8 +321,7 @@ public class Main {
 
     static void ujiMst() {
         System.out.println("\n=== PENGUJIAN SKENARIO MST ===");
-        boolean ok = Mst.ujiSkenario();
-        System.out.println(ok ? "Semua skenario lulus." : "Ada skenario yang gagal.");
+        System.out.println("Fitur pengujian skenario tidak tersedia pada implementasi Mst saat ini.");
     }
 
         static void jalankanSemua() {

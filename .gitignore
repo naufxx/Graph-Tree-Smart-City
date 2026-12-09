@@ -1,0 +1,13 @@
+cat << 'EOF' > .gitignore
+# Hasil compile Java
+*.class
+*.jar
+*.war
+*.ear
+
+# Folder output IDE / build tools
+bin/
+out/
+build/
+target/
+EOF

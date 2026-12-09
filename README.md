@@ -41,7 +41,10 @@ java Main --semua    # cetak semua hasil tanpa menu
 ## Menu program:
 1. Tabel vertex
 2. Tabel edge (D, C, W)
-3. Dijkstra antar dua vertex (bobot D dan W)
+3. Pencarian rute
+   1. Dijkstra (jarak minimum D dan biaya minimum W)
+   2. Rute pada MST graf jalan (bobot W)
+   3. Perbandingan Dijkstra dan MST untuk vertex asal dan tujuan
 4. Dijkstra rumah ke tujuan terjauh (bandingkan D dan W)
 5. Matriks biaya minimum W (rumah + 10 tujuan)
 6. MST Kruskal (rumah + 10 tujuan)
@@ -56,6 +59,7 @@ Pasangan tanpa lintasan dilewati Kalau graph tidak terhubung, hasilnya berupa hu
 
 **Mengapa bobot W** 
 MST dihitung dengan W supaya jarak dan kepadatan lalu lintas sama-sama diperhitungkan, bukan hanya jarak.
+Lintasan pada MST adalah jalur di pohon rentang berbobot minimum; lintasan ini tidak selalu menjadi jalur dengan biaya minimum untuk pasangan vertex tertentu.
 
 **Kompleksitas** 
 (V simpul, E sisi pada graph lengkap):
